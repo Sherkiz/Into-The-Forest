@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using MBT;
 
 namespace ITF.Entity
 {
@@ -17,11 +18,13 @@ namespace ITF.Entity
 
         private Vector2Int centerCell;
         public Vector2Int CenterCell { get => centerCell; }
+        [SerializeField] private MonoBehaviourTree behaviourTree;
 
         private void Awake()
         {
             MissingUnits = combatGroupProfileSO.neededRoles;
             centerCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
+            behaviourTree.enabled = false;
         }
         public CombatRoleSO GetMissingRoleForUnitClass(UnitClass unitClass, out int count)
         {
@@ -41,7 +44,11 @@ namespace ITF.Entity
         {
             MissingUnits[combatRole] = MissingUnits[combatRole] - 1;
             unit.OnDeinited.AddListener(OnUnitDeinited);
-            if (IsComplete) Debug.Log(Name + " is complete !");
+            if (IsComplete)
+            {
+                Debug.Log(Name + " is complete !");
+                behaviourTree.enabled = true;
+            }
         }
         public void CancelSlotSave(CombatRoleSO combatRole, Character unit)
         {
@@ -75,7 +82,11 @@ namespace ITF.Entity
             unit.OnDeinited.RemoveListener(OnUnitDeinited);
             unit.transform.SetParent(null);
         }
-
+        public Vector2Int GetCurrentCell()
+        {
+            //Needs to be updated
+            return centerCell;
+        }
         void OnUnitDeinited(Character unit)
         {
             RemoveUnitFromGroup(unit);

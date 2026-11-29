@@ -372,6 +372,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ITF.Entity.CombatGroup
   combatGroupProfileSO: {fileID: 11400000, guid: c72ee118cda12b3448c60517662fa175, type: 2}
+  behaviourTree: {fileID: 393451793}
 --- !u!1 &307428058
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,13 +826,8 @@ MonoBehaviour:
     blackboard: {fileID: 393451792}
     key: host
     constantValue: {fileID: 0}
-  searchTime:
-    useConstant: 0
-    mode: 0
-    blackboard: {fileID: 393451792}
-    key: spawner_search_time
-    constantValue: 0
-  targetPosition:
+  searchTime: 0
+  targetCell:
     useConstant: 0
     mode: 0
     blackboard: {fileID: 0}
@@ -1106,6 +1102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ITF.Entity.CombatGroup
   combatGroupProfileSO: {fileID: 11400000, guid: 91e9b215ccb7625488000a21f4a3b503, type: 2}
+  behaviourTree: {fileID: 1806381624}
 --- !u!1 &667216598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,13 +1641,8 @@ MonoBehaviour:
     blackboard: {fileID: 1110248787}
     key: host
     constantValue: {fileID: 0}
-  searchTime:
-    useConstant: 0
-    mode: 0
-    blackboard: {fileID: 1110248787}
-    key: spawner_search_time
-    constantValue: 0
-  targetPosition:
+  searchTime: 0
+  targetCell:
     useConstant: 0
     mode: 0
     blackboard: {fileID: 0}
@@ -2017,6 +2009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ITF.Entity.CombatGroup
   combatGroupProfileSO: {fileID: 11400000, guid: 0d7554399bfd7154d9921e84ec307a6b, type: 2}
+  behaviourTree: {fileID: 1110248788}
 --- !u!1 &1562303838
 GameObject:
   m_ObjectHideFlags: 0
@@ -2477,6 +2470,11 @@ GameObject:
   - component: {fileID: 1806381616}
   - component: {fileID: 1806381615}
   - component: {fileID: 1806381614}
+  - component: {fileID: 1806381630}
+  - component: {fileID: 1806381629}
+  - component: {fileID: 1806381628}
+  - component: {fileID: 1806381627}
+  - component: {fileID: 1806381626}
   m_Layer: 0
   m_Name: BehaviourTree
   m_TagString: Untagged
@@ -2499,13 +2497,14 @@ MonoBehaviour:
   title: Selector
   rect:
     serializedVersion: 2
-    x: 380
-    y: 300
+    x: 320
+    y: 520
     width: 160
     height: 44
-  parent: {fileID: 1806381620}
+  parent: {fileID: 1806381629}
   children:
   - {fileID: 1806381617}
+  - {fileID: 1806381630}
   behaviourTree: {fileID: 0}
   runtimePriority: 0
   breakpoint: 0
@@ -2553,8 +2552,8 @@ MonoBehaviour:
   title: FindSpawner
   rect:
     serializedVersion: 2
-    x: 380
-    y: 420
+    x: 200
+    y: 660
     width: 160
     height: 44
   parent: {fileID: 1806381614}
@@ -2568,17 +2567,12 @@ MonoBehaviour:
     blackboard: {fileID: 1806381623}
     key: host
     constantValue: {fileID: 0}
-  searchTime:
+  searchTime: 5
+  targetCell:
     useConstant: 0
     mode: 0
     blackboard: {fileID: 1806381623}
-    key: spawner_search_time
-    constantValue: 0
-  targetPosition:
-    useConstant: 0
-    mode: 0
-    blackboard: {fileID: 0}
-    key: 
+    key: target_cell
     constantValue: {x: 0, y: 0}
 --- !u!114 &1806381618
 MonoBehaviour:
@@ -2595,11 +2589,11 @@ MonoBehaviour:
   title: AssembleAtRally
   rect:
     serializedVersion: 2
-    x: 160
-    y: 300
+    x: 120
+    y: 320
     width: 160
     height: 44
-  parent: {fileID: 1806381620}
+  parent: {fileID: 1806381627}
   children: []
   behaviourTree: {fileID: 0}
   runtimePriority: 0
@@ -2646,13 +2640,12 @@ MonoBehaviour:
   rect:
     serializedVersion: 2
     x: 320
-    y: 180
+    y: 320
     width: 160
     height: 44
-  parent: {fileID: 1806381621}
+  parent: {fileID: 1806381627}
   children:
-  - {fileID: 1806381618}
-  - {fileID: 1806381614}
+  - {fileID: 1806381629}
   behaviourTree: {fileID: 0}
   runtimePriority: 0
   breakpoint: 0
@@ -2672,13 +2665,13 @@ MonoBehaviour:
   title: Root
   rect:
     serializedVersion: 2
-    x: 300
+    x: 320
     y: 100
     width: 160
     height: 44
   parent: {fileID: 0}
   children:
-  - {fileID: 1806381620}
+  - {fileID: 1806381627}
   behaviourTree: {fileID: 0}
   runtimePriority: 0
   breakpoint: 0
@@ -2711,6 +2704,7 @@ MonoBehaviour:
   - {fileID: 1806381619}
   - {fileID: 1806381616}
   - {fileID: 1806381615}
+  - {fileID: 1806381628}
   masterBlackboard: {fileID: 0}
 --- !u!114 &1806381624
 MonoBehaviour:
@@ -2724,7 +2718,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b25af8627659c6949b60949c3aa8d91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.MonoBehaviourTree
-  selectedEditorNode: {fileID: 1806381617}
+  selectedEditorNode: {fileID: 1806381626}
   repeatOnFinish: 0
   maxExecutionsPerTick: 1000
   parent: {fileID: 0}
@@ -2743,6 +2737,152 @@ Transform:
   m_Children: []
   m_Father: {fileID: 655778060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1806381626
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adf9db2dd19add14ca81a865a77a2280, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ITF.BehaviourTree.Nodes.Assemble
+  title: AssembleAtTarget
+  rect:
+    serializedVersion: 2
+    x: 520
+    y: 320
+    width: 160
+    height: 44
+  parent: {fileID: 1806381627}
+  children: []
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  host:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: host
+    constantValue: {fileID: 0}
+  rallyCell:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: target_cell
+    constantValue: {x: 0, y: 0}
+--- !u!114 &1806381627
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c78c7da6b00e1b46bad07949050f82f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.Sequence
+  title: Sequence
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 200
+    width: 160
+    height: 44
+  parent: {fileID: 1806381621}
+  children:
+  - {fileID: 1806381618}
+  - {fileID: 1806381620}
+  - {fileID: 1806381626}
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  random: 0
+--- !u!114 &1806381628
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa62ce5e63cc9d45ae0efc52561ace7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.Vector2Variable
+  key: target_cell
+  val: {x: 0, y: 0}
+--- !u!114 &1806381629
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7cfed6691f7c34ca7cdf4d14700628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ITF.BehaviourTree.Nodes.GroupAtTargetCondition
+  title: GroupAtTargetCondition
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 440
+    width: 160
+    height: 44
+  parent: {fileID: 1806381620}
+  children:
+  - {fileID: 1806381614}
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  targetCell:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: target_cell
+    constantValue: {x: 0, y: 0}
+  host:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: host
+    constantValue: {fileID: 0}
+  invert: 0
+--- !u!114 &1806381630
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3363653eb71dd345a087055bf021258, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ITF.BehaviourTree.Nodes.Dispatch
+  title: Dispatch
+  rect:
+    serializedVersion: 2
+    x: 440
+    y: 660
+    width: 160
+    height: 44
+  parent: {fileID: 1806381614}
+  children: []
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  host:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: host
+    constantValue: {fileID: 0}
 --- !u!1 &1893035259
 GameObject:
   m_ObjectHideFlags: 0
