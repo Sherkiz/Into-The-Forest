@@ -24,7 +24,6 @@ namespace ITF.Entity
         {
             MissingUnits = combatGroupProfileSO.neededRoles;
             centerCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
-            behaviourTree.enabled = false;
         }
         public CombatRoleSO GetMissingRoleForUnitClass(UnitClass unitClass, out int count)
         {
@@ -55,19 +54,20 @@ namespace ITF.Entity
             MissingUnits[combatRole] = MissingUnits[combatRole] + 1;
             unit.OnDeinited.RemoveListener(OnUnitDeinited);
         }
-        public void AddUnitToGroup(Character unit)
+        private void AddUnitToGroup(Character unit)
         {
             CombatRoleSO role = GetMissingRoleForUnitClass(unit.UnitClass, out int count);
             AddUnitToGroup(unit, role);
         }
         public void AddUnitToGroup(Character unit, CombatRoleSO combatRole)
         {
+            if (!gameObject.activeSelf) gameObject.SetActive(true);
             unitRoles.Add(unit, combatRole);
             unit.transform.SetParent(transform, true);
-            SetRallyPoint(centerCell, unit);
+            //SetRallyPoint(centerCell, unit); Deprecated : now done in MBT !
         }
 
-        public void SetRallyPoint(Vector2Int centerCell, Character unit)
+        private void SetRallyPoint(Vector2Int centerCell, Character unit)
         {
             unit.SetTargetCell(centerCell, placeholder:true);
         }
@@ -81,6 +81,7 @@ namespace ITF.Entity
             }
             unit.OnDeinited.RemoveListener(OnUnitDeinited);
             unit.transform.SetParent(null);
+            if (unitRoles.Count == 0) gameObject.SetActive(false);
         }
         public Vector2Int GetCurrentCell()
         {
