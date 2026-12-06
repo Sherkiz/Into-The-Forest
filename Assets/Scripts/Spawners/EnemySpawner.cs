@@ -63,7 +63,6 @@ namespace ITF.Spawners
                 blackboard.SetValue<Vector2Variable, Vector2>(GlobalConstants.TARGET_CELL, cell);
                 blackboard.SetValue<Vector2Variable, Vector2>(GlobalConstants.START_CELL, cell);
                 character.transform.position = WorldManager.Map.PathfindingTilemap.GetCellCenterWorld((Vector3Int)cell);
-                Debug.LogWarning("position: " + character.transform.position);
             }
             character.Init();
             onCharacterSpawned?.Invoke(character);
