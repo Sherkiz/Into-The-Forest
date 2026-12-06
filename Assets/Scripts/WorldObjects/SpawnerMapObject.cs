@@ -55,6 +55,9 @@ namespace ITF.WorldObjects
 
         public override void Init()
         {
+            //Set the position
+            transform.position = WorldManager.Map.PathfindingTilemap.CellToWorld((Vector3Int)range.center.ToVector2Int());
+
             WorldManager.OnWorldGenerated.AddListener(OnWorldGenerated);
             health = maxHealth;
         }

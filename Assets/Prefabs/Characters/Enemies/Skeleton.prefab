@@ -613,7 +613,7 @@ GameObject:
   - component: {fileID: 9191351854067162781}
   - component: {fileID: 1464369729133710763}
   m_Layer: 7
-  m_Name: bear_worker
+  m_Name: skeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -815,7 +815,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ITF.Entity.Enemy
   references:
-    _serializedList: []
+    _serializedList:
+    - Key: blackboard
+      Value: {fileID: 1925080336301891168}
   _characterStateScriptObject: {fileID: 11400000, guid: 1d96b2333e26c03448e6919988b2ab0a, type: 2}
   faction: 7
   unitType: 0

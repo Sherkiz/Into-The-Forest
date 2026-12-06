@@ -33,7 +33,7 @@ namespace ITF.Spawners
         public override void Init()
         {
             centerCell = (Vector2Int)WorldManager.Map.PathfindingTilemap.WorldToCell(transform.position);
-            spawnTimer = 0;
+            spawnTimer = spawnDelayRange.Value;
             waveTimer = 0;
             currentWave = 0;
             spawnCount = 0;
@@ -62,6 +62,8 @@ namespace ITF.Spawners
                 var cell = RandomSpawnCell();
                 blackboard.SetValue<Vector2Variable, Vector2>(GlobalConstants.TARGET_CELL, cell);
                 blackboard.SetValue<Vector2Variable, Vector2>(GlobalConstants.START_CELL, cell);
+                character.transform.position = WorldManager.Map.PathfindingTilemap.GetCellCenterWorld((Vector3Int)cell);
+                Debug.LogWarning("position: " + character.transform.position);
             }
             character.Init();
             onCharacterSpawned?.Invoke(character);
@@ -86,6 +88,11 @@ namespace ITF.Spawners
             if(waveTimer > 0)
             {
                 waveTimer -= Time.deltaTime;
+                if(waveTimer <= 0 && currentWave < maxWaves)
+                {
+                    spawnCount = countRange.Value;
+                    spawnTimer = spawnDelayRange.Value;
+                }
                 return;
             }
             if (spawnTimer > 0)

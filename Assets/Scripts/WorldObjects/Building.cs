@@ -1,4 +1,5 @@
 using ITF.CustomTiles;
+using ITF.World;
 using UnityEngine;
 
 namespace ITF.WorldObjects

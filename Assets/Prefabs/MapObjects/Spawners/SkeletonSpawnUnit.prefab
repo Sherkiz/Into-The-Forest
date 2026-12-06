@@ -52,7 +52,4 @@ MonoBehaviour:
   spawnDelayRange:
     min: 50
     max: 60
-  spawnIntervalRange:
-    min: 0
-    max: 0
-  spawnRadius: 4
+  spawnRadius: {x: 4, y: 4}

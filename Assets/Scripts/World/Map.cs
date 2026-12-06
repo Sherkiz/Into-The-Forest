@@ -166,6 +166,7 @@ namespace ITF.World
         public bool GetNearestEmptyCell(Vector2Int cell, RectInt range, out Vector2Int emptyCell)
         {
             emptyCell = cell;
+            if(range.Contains(cell) == false) return false;
             if (pathFinder.GetCost(cell) == defaultCost && GetCharacterAt(cell) == null) return true;
             List<Vector2Int> opening = new();
             List<Vector2Int> closed = new()
