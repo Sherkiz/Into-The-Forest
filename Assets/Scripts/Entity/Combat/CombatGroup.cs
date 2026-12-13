@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using MBT;
+using ITF.BehaviourTree;
+using ITF.Utilities;
+using System.Collections;
 
 namespace ITF.Entity
 {
@@ -13,7 +16,15 @@ namespace ITF.Entity
         public string Name { get => combatGroupProfileSO.groupName; }
         Dictionary<Character, CombatRoleSO> unitRoles = new Dictionary<Character, CombatRoleSO>();
         public List<Character> UnitsInGroup { get => unitRoles.Keys.ToList(); } 
-        public bool IsComplete { get => MissingUnits.Values.Sum() == 0; }
+        public List<Character> NewUnitsInGroup { get; private set; }
+        public bool IsComplete
+        {
+            get
+            {
+                MissingUnits ??= combatGroupProfileSO.neededRoles;
+                return MissingUnits.Values.Sum() == 0;
+            }
+        }
         public Dictionary<CombatRoleSO, int> MissingUnits;
 
         private Vector2Int centerCell;
@@ -23,6 +34,7 @@ namespace ITF.Entity
         private void Awake()
         {
             MissingUnits = combatGroupProfileSO.neededRoles;
+            NewUnitsInGroup = new List<Character>();
             centerCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
         }
         public CombatRoleSO GetMissingRoleForUnitClass(UnitClass unitClass, out int count)
@@ -46,7 +58,6 @@ namespace ITF.Entity
             if (IsComplete)
             {
                 Debug.Log(Name + " is complete !");
-                behaviourTree.enabled = true;
             }
         }
         public void CancelSlotSave(CombatRoleSO combatRole, Character unit)
@@ -61,12 +72,22 @@ namespace ITF.Entity
         }
         public void AddUnitToGroup(Character unit, CombatRoleSO combatRole)
         {
-            if (!gameObject.activeSelf) gameObject.SetActive(true);
+            if (!behaviourTree.gameObject.activeSelf) behaviourTree.gameObject.SetActive(true);
             unitRoles.Add(unit, combatRole);
             unit.transform.SetParent(transform, true);
+            NewUnitsInGroup.Add(unit);
+            ResetNewUnitsAtEndOfFrame();
             //SetRallyPoint(centerCell, unit); Deprecated : now done in MBT !
         }
-
+        private IEnumerator ResetNewUnitsAtEndOfFrame()
+        {
+            yield return new WaitForEndOfFrame();
+            ResetNewUnits();
+        }
+        private void ResetNewUnits()
+        {
+            NewUnitsInGroup.Clear();
+        }
         private void SetRallyPoint(Vector2Int centerCell, Character unit)
         {
             unit.SetTargetCell(centerCell, placeholder:true);
@@ -81,7 +102,10 @@ namespace ITF.Entity
             }
             unit.OnDeinited.RemoveListener(OnUnitDeinited);
             unit.transform.SetParent(null);
-            if (unitRoles.Count == 0) gameObject.SetActive(false);
+            if (unitRoles.Count == 0)
+            {
+                behaviourTree.gameObject.SetActive(false);
+            }
         }
         public Vector2Int GetCurrentCell()
         {

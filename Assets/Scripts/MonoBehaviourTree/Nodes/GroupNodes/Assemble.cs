@@ -18,6 +18,7 @@ namespace ITF.BehaviourTree.Nodes
         public override void OnEnter()
         {
             if(group == null) group = host.Value.GetComponent<CombatGroup>();
+            if (rallyCell.Value == Vector2.zero) rallyCell.Value = group.CenterCell;
             foreach (Character character in group.UnitsInGroup)
             {
                 character.SetTargetCell(rallyCell.Value.ToVector2Int(), placeholder: true); 
@@ -30,7 +31,13 @@ namespace ITF.BehaviourTree.Nodes
 
         public override NodeResult Execute()
         {
-            foreach(Character character in group.UnitsInGroup)
+            foreach (Character character in group.NewUnitsInGroup)
+            {
+                character.SetTargetCell(rallyCell.Value.ToVector2Int(), placeholder: true);
+                character.TryGetComponentInReferences<Blackboard>(GlobalConstants.BLACKBOARD, out var blackboard);
+                blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
+            }
+            foreach (Character character in group.UnitsInGroup)
             {
                 if (character.transform.position != targetWorldPosition)
                 return NodeResult.From(Status.Running);
