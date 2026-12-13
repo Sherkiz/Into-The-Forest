@@ -76,7 +76,6 @@ namespace ITF.Entity
             unitRoles.Add(unit, combatRole);
             unit.transform.SetParent(transform, true);
             NewUnitsInGroup.Add(unit);
-            StartCoroutine(ResetNewUnitsAtEndOfFrame());
             //SetRallyPoint(centerCell, unit); Deprecated : now done in MBT !
         }
         private IEnumerator ResetNewUnitsAtEndOfFrame()
@@ -84,7 +83,7 @@ namespace ITF.Entity
             yield return new WaitForEndOfFrame();
             ResetNewUnits();
         }
-        private void ResetNewUnits()
+        public void ResetNewUnits()
         {
             NewUnitsInGroup.Clear();
         }

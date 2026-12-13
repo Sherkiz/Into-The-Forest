@@ -36,6 +36,7 @@ namespace ITF.BehaviourTree.Nodes
                 character.SetTargetCell(rallyCell.Value.ToVector2Int(), placeholder: true);
                 character.TryGetComponentInReferences<Blackboard>(GlobalConstants.BLACKBOARD, out var blackboard);
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
+                group.ResetNewUnits(); // Should not be done here --> to update !!
             }
             foreach (Character character in group.UnitsInGroup)
             {
