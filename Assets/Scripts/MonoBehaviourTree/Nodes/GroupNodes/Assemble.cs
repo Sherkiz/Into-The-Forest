@@ -25,8 +25,8 @@ namespace ITF.BehaviourTree.Nodes
                 character.TryGetComponentInReferences<Blackboard>(GlobalConstants.BLACKBOARD, out var blackboard);
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
             }
-            targetWorldPosition = WorldManager.Map.PathfindingTilemap.CellToWorld((Vector3Int)rallyCell.Value.ToVector2Int());
-            targetWorldPosition += (Vector3)Vector2.one * 0.5f;
+            targetWorldPosition = WorldManager.Map.PathfindingTilemap.GetCellCenterWorld((Vector3Int)rallyCell.Value.ToVector2Int());
+            Debug.Log(group.Name + ":" + targetWorldPosition.ToString());
         }
 
         public override NodeResult Execute()
@@ -38,10 +38,14 @@ namespace ITF.BehaviourTree.Nodes
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
             }
             if (group.NewUnitsInGroup.Count > 0) group.ResetNewUnits(); // Should not be done here --> to update !!
+            if (!group.IsComplete) return NodeResult.From(Status.Running);
             foreach (Character character in group.UnitsInGroup)
             {
-                if (character.transform.position != targetWorldPosition)
-                return NodeResult.From(Status.Running);
+                if (Vector3.Distance(character.transform.position, targetWorldPosition) > 0.02f)
+                {
+                    Debug.Log(character.transform.position);
+                    return NodeResult.From(Status.Running);
+                }
             }
             return NodeResult.From(Status.Success);
         }

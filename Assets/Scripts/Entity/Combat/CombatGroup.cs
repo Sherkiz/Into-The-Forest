@@ -5,6 +5,7 @@ using MBT;
 using ITF.BehaviourTree;
 using ITF.Utilities;
 using System.Collections;
+using ITF.World;
 
 namespace ITF.Entity
 {
@@ -35,7 +36,13 @@ namespace ITF.Entity
         {
             MissingUnits = combatGroupProfileSO.neededRoles;
             NewUnitsInGroup = new List<Character>();
-            centerCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
+            WorldManager.Map.onBuilt += OnMapBuilt;
+        }
+        private void OnMapBuilt(Map map)
+        {
+            Vector2Int candidateCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
+            map.GetNearestEmptyCell(candidateCell, out centerCell);
+            Debug.Log(centerCell);
         }
         public CombatRoleSO GetMissingRoleForUnitClass(UnitClass unitClass, out int count)
         {
