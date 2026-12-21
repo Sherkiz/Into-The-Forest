@@ -26,6 +26,13 @@ namespace ITF.Entity
                 return MissingUnits.Values.Sum() == 0;
             }
         }
+        public bool AreAllUnitsReady
+        {
+            get
+            {
+                return UnitsInGroup.Count >= combatGroupProfileSO.NumberOfUnits;
+            }
+        }
         public Dictionary<CombatRoleSO, int> MissingUnits;
 
         private Vector2Int centerCell;
@@ -42,7 +49,6 @@ namespace ITF.Entity
         {
             Vector2Int candidateCell = combatGroupProfileSO.rallyRange.min + new Vector2Int(Random.Range(0, combatGroupProfileSO.rallyRange.width), Random.Range(0, combatGroupProfileSO.rallyRange.height));
             map.GetNearestEmptyCell(candidateCell, out centerCell);
-            Debug.Log(centerCell);
         }
         public CombatRoleSO GetMissingRoleForUnitClass(UnitClass unitClass, out int count)
         {

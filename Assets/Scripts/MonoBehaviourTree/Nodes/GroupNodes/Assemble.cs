@@ -38,7 +38,7 @@ namespace ITF.BehaviourTree.Nodes
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
             }
             if (group.NewUnitsInGroup.Count > 0) group.ResetNewUnits(); // Should not be done here --> to update !!
-            if (!group.IsComplete) return NodeResult.From(Status.Running);
+            if (!group.AreAllUnitsReady) return NodeResult.From(Status.Running);
             foreach (Character character in group.UnitsInGroup)
             {
                 if (Vector3.Distance(character.transform.position, targetWorldPosition) > 0.02f)
