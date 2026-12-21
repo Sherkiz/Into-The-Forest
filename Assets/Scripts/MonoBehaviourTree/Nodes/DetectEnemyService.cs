@@ -7,41 +7,28 @@ using UnityEngine;
 namespace ITF.BehaviourTree.Nodes
 {
     [AddComponentMenu("")]
-    [MBTNode(name = "Conditions/DetectEnemyService")]
+    [MBTNode(name = "Services/DetectEnemyService")]
 
     public class DetectEnemyService : Service
     {
-        public float detectionInterval = .2f;
         public bool invert = false;
-        GameObjectReference host;
-        CharacterReference detectionTarget;
+        [SerializeField] private GameObjectReference host;
+        [SerializeField] private CharacterReference detectionTarget;
         Character character;
-        float detectionTimer;
-        bool detected = false;
+        [SerializeField] private BoolReference detected;
 
         public override void OnEnter()
         {
             if(character == null) character = host.Value.GetComponent<Character>();
-            detectionTimer = 0;
         }
 
         public override void Task()
         {
-            if (detectionTimer <= Time.time - detectionInterval)
-            {
-                detectionTimer = Time.time;
-                var target = Detect();
-                if (target != null)
-                {
-                    detectionTarget.Value = target;
-                    detected = true;
-                }
-                else
-                {
-                    detected = false;
-                }
-            }
+            var target = Detect();
+            detected.Value = target != null;
+            detectionTarget.Value = detected.Value ? target : null;
         }
+        
 
         private Enemy Detect()
         {

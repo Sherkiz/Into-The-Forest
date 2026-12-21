@@ -2395,7 +2395,6 @@ GameObject:
   - component: {fileID: 1806381623}
   - component: {fileID: 1806381622}
   - component: {fileID: 1806381621}
-  - component: {fileID: 1806381620}
   - component: {fileID: 1806381619}
   - component: {fileID: 1806381618}
   - component: {fileID: 1806381617}
@@ -2407,6 +2406,11 @@ GameObject:
   - component: {fileID: 1806381628}
   - component: {fileID: 1806381627}
   - component: {fileID: 1806381626}
+  - component: {fileID: 1806381631}
+  - component: {fileID: 1806381633}
+  - component: {fileID: 1806381632}
+  - component: {fileID: 1806381635}
+  - component: {fileID: 1806381634}
   m_Layer: 0
   m_Name: BehaviourTree
   m_TagString: Untagged
@@ -2429,8 +2433,8 @@ MonoBehaviour:
   title: Selector
   rect:
     serializedVersion: 2
-    x: 320
-    y: 520
+    x: 400
+    y: 500
     width: 160
     height: 44
   parent: {fileID: 1806381629}
@@ -2484,8 +2488,8 @@ MonoBehaviour:
   title: FindSpawner
   rect:
     serializedVersion: 2
-    x: 200
-    y: 660
+    x: 280
+    y: 640
     width: 160
     height: 44
   parent: {fileID: 1806381614}
@@ -2521,8 +2525,8 @@ MonoBehaviour:
   title: AssembleAtRally
   rect:
     serializedVersion: 2
-    x: 120
-    y: 320
+    x: 140
+    y: 340
     width: 160
     height: 44
   parent: {fileID: 1806381627}
@@ -2556,32 +2560,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.Vector2Variable
   key: rally_cell
   val: {x: 0, y: 0}
---- !u!114 &1806381620
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1806381613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c78c7da6b00e1b46bad07949050f82f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.Sequence
-  title: Sequence
-  rect:
-    serializedVersion: 2
-    x: 320
-    y: 320
-    width: 160
-    height: 44
-  parent: {fileID: 1806381627}
-  children:
-  - {fileID: 1806381629}
-  behaviourTree: {fileID: 0}
-  runtimePriority: 0
-  breakpoint: 0
-  random: 0
 --- !u!114 &1806381621
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -2598,12 +2576,12 @@ MonoBehaviour:
   rect:
     serializedVersion: 2
     x: 320
-    y: 100
+    y: 80
     width: 160
     height: 44
   parent: {fileID: 0}
   children:
-  - {fileID: 1806381627}
+  - {fileID: 1806381631}
   behaviourTree: {fileID: 0}
   runtimePriority: 0
   breakpoint: 0
@@ -2637,6 +2615,8 @@ MonoBehaviour:
   - {fileID: 1806381616}
   - {fileID: 1806381615}
   - {fileID: 1806381628}
+  - {fileID: 1806381633}
+  - {fileID: 1806381632}
   masterBlackboard: {fileID: 0}
 --- !u!114 &1806381624
 MonoBehaviour:
@@ -2650,7 +2630,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b25af8627659c6949b60949c3aa8d91d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.MonoBehaviourTree
-  selectedEditorNode: {fileID: 1806381626}
+  selectedEditorNode: {fileID: 0}
   repeatOnFinish: 0
   maxExecutionsPerTick: 1000
   parent: {fileID: 0}
@@ -2684,8 +2664,8 @@ MonoBehaviour:
   title: AssembleAtTarget
   rect:
     serializedVersion: 2
-    x: 520
-    y: 320
+    x: 500
+    y: 340
     width: 160
     height: 44
   parent: {fileID: 1806381627}
@@ -2721,13 +2701,13 @@ MonoBehaviour:
   rect:
     serializedVersion: 2
     x: 320
-    y: 200
+    y: 240
     width: 160
     height: 44
-  parent: {fileID: 1806381621}
+  parent: {fileID: 1806381631}
   children:
   - {fileID: 1806381618}
-  - {fileID: 1806381620}
+  - {fileID: 1806381634}
   - {fileID: 1806381626}
   behaviourTree: {fileID: 0}
   runtimePriority: 0
@@ -2762,11 +2742,11 @@ MonoBehaviour:
   title: GroupAtTargetCondition
   rect:
     serializedVersion: 2
-    x: 320
-    y: 440
+    x: 400
+    y: 420
     width: 160
     height: 44
-  parent: {fileID: 1806381620}
+  parent: {fileID: 1806381634}
   children:
   - {fileID: 1806381614}
   behaviourTree: {fileID: 0}
@@ -2800,8 +2780,8 @@ MonoBehaviour:
   title: Dispatch
   rect:
     serializedVersion: 2
-    x: 440
-    y: 660
+    x: 520
+    y: 640
     width: 160
     height: 44
   parent: {fileID: 1806381614}
@@ -2814,6 +2794,153 @@ MonoBehaviour:
     mode: 0
     blackboard: {fileID: 1806381623}
     key: host
+    constantValue: {fileID: 0}
+--- !u!114 &1806381631
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f81adc3da7b1e54a8d1e670bfe9e67c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ITF.BehaviourTree.Nodes.DetectEnemyService
+  title: DetectEnemyService
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 160
+    width: 160
+    height: 44
+  parent: {fileID: 1806381621}
+  children:
+  - {fileID: 1806381627}
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  interval: 1
+  randomDeviation: 0
+  callOnEnter: 1
+  invert: 0
+  host:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: host
+    constantValue: {fileID: 0}
+  detectionTarget:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: enemy
+    constantValue: {fileID: 0}
+  detected:
+    useConstant: 0
+    mode: 0
+    blackboard: {fileID: 1806381623}
+    key: enemy_detected
+    constantValue: 0
+--- !u!114 &1806381632
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ae15c5e6bcb1714080f2e8296c3d17a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.BoolVariable
+  key: enemy_detected
+  val: 0
+--- !u!114 &1806381633
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8953e8fd00e00be4bb2d6ddb0063e93b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ITF.BehaviourTree.Vabriants.CharacterVariable
+  key: enemy
+  val: {fileID: 0}
+--- !u!114 &1806381634
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08540605df275034fafc8e05c6704214, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.Selector
+  title: Selector
+  rect:
+    serializedVersion: 2
+    x: 320
+    y: 340
+    width: 160
+    height: 44
+  parent: {fileID: 1806381627}
+  children:
+  - {fileID: 1806381635}
+  - {fileID: 1806381629}
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  random: 0
+--- !u!114 &1806381635
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806381613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 534e3ec7de6cd444e984c2e7f68e42e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Qriva.MonoBehaviourTree.Runtime::MBT.IsSetCondition
+  title: Is Enemy Detected
+  rect:
+    serializedVersion: 2
+    x: 200
+    y: 420
+    width: 160
+    height: 44
+  parent: {fileID: 1806381634}
+  children: []
+  behaviourTree: {fileID: 0}
+  runtimePriority: 0
+  breakpoint: 0
+  abort: 0
+  invert: 1
+  type: 0
+  boolReference:
+    useConstant: 0
+    mode: 1
+    blackboard: {fileID: 1806381623}
+    key: enemy_detected
+    constantValue: 0
+  objectReference:
+    useConstant: 0
+    mode: 1
+    blackboard: {fileID: 0}
+    key: 
+    constantValue: {fileID: 0}
+  transformReference:
+    useConstant: 0
+    mode: 1
+    blackboard: {fileID: 0}
+    key: 
     constantValue: {fileID: 0}
 --- !u!1 &1893035259
 GameObject:
