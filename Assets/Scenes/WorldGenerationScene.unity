@@ -1447,7 +1447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ITF.Entity.CombatGroup
   combatGroupProfileSO: {fileID: 11400000, guid: 0d7554399bfd7154d9921e84ec307a6b, type: 2}
-  behaviourTree: {fileID: 0}
+  behaviourTree: {fileID: 1694426800}
 --- !u!1 &1548280146
 GameObject:
   m_ObjectHideFlags: 0

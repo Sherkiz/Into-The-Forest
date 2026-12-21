@@ -18,6 +18,8 @@ namespace ITF.Entity
         Dictionary<Character, CombatRoleSO> unitRoles = new Dictionary<Character, CombatRoleSO>();
         public List<Character> UnitsInGroup { get => unitRoles.Keys.ToList(); } 
         public List<Character> NewUnitsInGroup { get; private set; }
+        public int CurrentNumberOfUnits { get => UnitsInGroup.Count; }
+        public int TargetNumberOfUnits { get => combatGroupProfileSO.NumberOfUnits; }
         public bool IsComplete
         {
             get
@@ -30,7 +32,7 @@ namespace ITF.Entity
         {
             get
             {
-                return UnitsInGroup.Count >= combatGroupProfileSO.NumberOfUnits;
+                return CurrentNumberOfUnits >= TargetNumberOfUnits;
             }
         }
         public Dictionary<CombatRoleSO, int> MissingUnits;
@@ -41,7 +43,7 @@ namespace ITF.Entity
 
         private void Awake()
         {
-            MissingUnits = combatGroupProfileSO.neededRoles;
+            MissingUnits = new Dictionary<CombatRoleSO, int>(combatGroupProfileSO.neededRoles);
             NewUnitsInGroup = new List<Character>();
             WorldManager.Map.onBuilt += OnMapBuilt;
         }

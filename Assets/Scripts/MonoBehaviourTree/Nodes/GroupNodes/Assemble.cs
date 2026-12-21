@@ -26,7 +26,6 @@ namespace ITF.BehaviourTree.Nodes
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
             }
             targetWorldPosition = WorldManager.Map.PathfindingTilemap.GetCellCenterWorld((Vector3Int)rallyCell.Value.ToVector2Int());
-            Debug.Log(group.Name + ":" + targetWorldPosition.ToString());
         }
 
         public override NodeResult Execute()
@@ -43,7 +42,6 @@ namespace ITF.BehaviourTree.Nodes
             {
                 if (Vector3.Distance(character.transform.position, targetWorldPosition) > 0.02f)
                 {
-                    Debug.Log(character.transform.position);
                     return NodeResult.From(Status.Running);
                 }
             }
