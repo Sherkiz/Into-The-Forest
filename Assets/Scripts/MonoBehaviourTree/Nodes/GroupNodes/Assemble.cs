@@ -3,6 +3,7 @@ using ITF.Utilities;
 using ITF.World;
 using MBT;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace ITF.BehaviourTree.Nodes
 {
@@ -14,18 +15,18 @@ namespace ITF.BehaviourTree.Nodes
         public Vector2Reference rallyCell;
 
         CombatGroup group;
-        private Vector3 targetWorldPosition;
         public override void OnEnter()
         {
             if(group == null) group = host.Value.GetComponent<CombatGroup>();
             if (rallyCell.Value == Vector2.zero) rallyCell.Value = group.CenterCell;
             foreach (Character character in group.UnitsInGroup)
             {
-                character.SetTargetCell(rallyCell.Value.ToVector2Int(), placeholder: true); 
+                Vector2Int unitTargetCell = rallyCell.Value.ToVector2Int();
+                WorldManager.Map.GetNearestEmptyCell(unitTargetCell, out unitTargetCell);
+                character.SetTargetCell(unitTargetCell, placeholder: true); 
                 character.TryGetComponentInReferences<Blackboard>(GlobalConstants.BLACKBOARD, out var blackboard);
                 blackboard.SetValue<BoolVariable, bool>(GlobalConstants.RESTING, false);
             }
-            targetWorldPosition = WorldManager.Map.PathfindingTilemap.GetCellCenterWorld((Vector3Int)rallyCell.Value.ToVector2Int());
         }
 
         public override NodeResult Execute()
@@ -40,7 +41,7 @@ namespace ITF.BehaviourTree.Nodes
             if (!group.AreAllUnitsReady) return NodeResult.From(Status.Running);
             foreach (Character character in group.UnitsInGroup)
             {
-                if (Vector3.Distance(character.transform.position, targetWorldPosition) > 0.02f)
+                if (!character.HasReachedTarget())
                 {
                     return NodeResult.From(Status.Running);
                 }
