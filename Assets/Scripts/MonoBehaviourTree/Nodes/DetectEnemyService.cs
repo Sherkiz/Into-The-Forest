@@ -7,7 +7,7 @@ using UnityEngine;
 namespace ITF.BehaviourTree.Nodes
 {
     [AddComponentMenu("")]
-    [MBTNode(name = "Conditions/DetectWorkerCondition")]
+    [MBTNode(name = "Conditions/DetectEnemyService")]
 
     public class DetectEnemyService : Service
     {
