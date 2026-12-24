@@ -13,23 +13,26 @@ namespace ITF.BehaviourTree.Nodes
     {
         public float detectionInterval = .2f;
         public bool invert = false;
-        GameObjectReference host;
-        CharacterReference detectionTarget;
+        public GameObjectReference host;
+        public CharacterReference detectionTarget;
         Character character;
-        float detectionTimer;
+        float detectionTimer = 0;
         bool detected = false;
 
         public override void OnEnter()
         {
             if(character == null) character = host.Value.GetComponent<Character>();
-            detectionTimer = 0;
         }
 
-        public override bool Check() => detected;
+        public override bool Check()
+        {
+            OnBehaviourTreeTick();
+            return invert ? !detected : detected;
+        }
 
         public void OnBehaviourTreeTick()
         {
-            if(detectionTimer <= Time.time - detectionInterval)
+            if (detectionTimer <= Time.time - detectionInterval)
             {
                 detectionTimer = Time.time;
                 var target = Detect();

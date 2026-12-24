@@ -7,7 +7,7 @@ namespace ITF.BehaviourTree.Nodes
 {
 
     [AddComponentMenu("")]
-    [MBTNode(name = "Services/PurseCharacter")]
+    [MBTNode(name = "Services/PursueCharacter")]
     public class PursueCharacter : Service
     {
         public float updateInterval = .2f;
