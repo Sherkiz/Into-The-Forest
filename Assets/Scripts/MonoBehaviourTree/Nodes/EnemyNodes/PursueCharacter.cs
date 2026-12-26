@@ -14,11 +14,11 @@ namespace ITF.BehaviourTree.Nodes
         public CharacterReference attackTarget;
         public Vector2Reference targetCell;
 
-        float updateTimer;
+        float updateTimer = 0;
 
         public override void Task()
         {
-            if (updateTimer > Time.time - updateInterval || attackTarget.Value == null || !attackTarget.Value.Inited) return;
+            if (updateTimer > Time.time - updateInterval || attackTarget.Value == null || !attackTarget.Value.gameObject.activeSelf) return;
             updateTimer = Time.time;
 
             Vector2Int cell = (Vector2Int)WorldManager.Map.PathfindingTilemap.WorldToCell(attackTarget.Value.transform.position);

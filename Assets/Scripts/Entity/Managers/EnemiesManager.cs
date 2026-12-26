@@ -1,4 +1,5 @@
 using ITF.Spawners;
+using ITF.World;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace ITF.Entity {
         {
             if(characters.Contains(character)) return;
             characters.Add(character);
+            WorldManager.AddSubareaObject(character);
+            character.OnDeinited.AddListener(OnCharacterDeinited);
         }
 
         public void AddCharacterToGroup(Guid guid, Character character)
@@ -41,6 +44,13 @@ namespace ITF.Entity {
         private void OnDestroy()
         {
             if(instance == this) instance = null;
+        }
+
+        void OnCharacterDeinited(Character character)
+        {
+            character.OnDeinited.RemoveListener(OnCharacterDeinited);
+            characters.Remove(character);
+            WorldManager.RemoveSubareaObject(character, character.transform.position);
         }
     }
 }

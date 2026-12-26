@@ -20,4 +20,4 @@ MonoBehaviour:
   attackRange: 0
   armor: 5
   mana: 0
-  detectionRange: 300
+  detectionRange: 3

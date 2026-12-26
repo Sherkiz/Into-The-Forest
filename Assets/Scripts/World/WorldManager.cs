@@ -141,6 +141,14 @@ namespace ITF.World
             return y * subareaGrid.x + x;
         }
 
+        Rect GetRangeByIndex(int index)
+        {
+            int x = index % subareaGrid.x;
+            int y = index / subareaGrid.x;
+            Vector2 min = mapMinPosition + new Vector2(x * subareaSize.x, y * subareaSize.y);
+            return new Rect(min, subareaSize);
+        }
+
         List<int> GetIndicesWithin(Vector2 center, float distance)
         {
             List<int> indices = new();
@@ -192,6 +200,7 @@ namespace ITF.World
         {
             if (instance == null) instance = this;
             Map.mapObjectList = new();
+            subareaObjects = new();
         }
 
         private void Start()
@@ -202,6 +211,19 @@ namespace ITF.World
         private void OnDestroy()
         {
             if (instance == this) instance = null;
+        }
+
+        void DrawRect(Rect rect, Color color)
+        {
+            Gizmos.color = color;
+            Vector3 topLeft = new Vector3(rect.xMin, rect.yMax, 0);
+            Vector3 topRight = new Vector3(rect.xMax, rect.yMax, 0);
+            Vector3 bottomRight = new Vector3(rect.xMax, rect.yMin, 0);
+            Vector3 bottomLeft = new Vector3(rect.xMin, rect.yMin, 0);
+            Gizmos.DrawLine(topLeft, topRight);
+            Gizmos.DrawLine(topRight, bottomRight);
+            Gizmos.DrawLine(bottomRight, bottomLeft);
+            Gizmos.DrawLine(bottomLeft, topLeft);
         }
 
         #endregion

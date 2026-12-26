@@ -53,12 +53,21 @@ namespace ITF.BehaviourTree.Nodes
             var characters = WorldManager.GetSubareaObjectWithin<Character>(character.transform.position, character.CurrentState.GetState(CharacterStateType.DetectionRange));
             foreach(var character in characters)
             {
-                if(character != null && character is not Enemy && character.gameObject.activeSelf)
+                if (character != null && character is not Enemy && character.gameObject.activeSelf)
                 {
                     return (Character)character;
                 }
             }
             return null;
+        }
+
+        void OnDrawGizmos()
+        {
+            if (character != null)
+            {
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(character.transform.position, character.CurrentState.GetState(CharacterStateType.DetectionRange));
+            }
         }
     }
 }
